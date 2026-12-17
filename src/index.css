@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #09070b;
+    color: #f5efe6;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Luxury gold text shimmer */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #c59b27 0%,
+    #f3e5ab 25%,
+    #d4af37 50%,
+    #f7ebc0 75%,
+    #c59b27 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+/* Star twinkle */
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+.animate-star {
+  animation: starTwinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+/* Ambient golden particle drift */
+@keyframes particleDrift {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--particle-opacity, 0.65);
+  }
+  80% {
+    opacity: var(--particle-opacity, 0.65);
+  }
+  100% {
+    transform: translateY(-110px) translateX(var(--drift-x, 18px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-particle {
+  animation: particleDrift var(--particle-duration, 9s) ease-in-out infinite;
+  animation-delay: var(--particle-delay, 0s);
+}
+
+/* Floating luxury balloons */
+@keyframes balloonRise {
+  0% {
+    transform: translateY(115vh) translateX(0px) rotate(-2deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--balloon-opacity, 0.85);
+  }
+  50% {
+    transform: translateY(45vh) translateX(var(--sway-x, 18px)) rotate(3deg);
+  }
+  90% {
+    opacity: var(--balloon-opacity, 0.85);
+  }
+  100% {
+    transform: translateY(-25vh) translateX(calc(var(--sway-x, 18px) * -0.6)) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+.animate-balloon-rise {
+  animation: balloonRise var(--rise-duration, 16s) linear infinite;
+  animation-delay: var(--rise-delay, 0s);
+}
+
+@keyframes balloonHover {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(2deg);
+  }
+}
+
+.animate-balloon-hover {
+  animation: balloonHover var(--hover-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--hover-delay, 0s);
+}
+
+/* Floating romantic hearts */
+@keyframes heartRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.75) rotate(-6deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--heart-opacity, 0.65);
+  }
+  50% {
+    transform: translateY(-45vh) translateX(var(--heart-sway, 20px)) scale(1) rotate(6deg);
+  }
+  85% {
+    opacity: var(--heart-opacity, 0.5);
+  }
+  100% {
+    transform: translateY(-95vh) translateX(calc(var(--heart-sway, 20px) * -0.8)) scale(0.85) rotate(-4deg);
+    opacity: 0;
+  }
+}
+
+.animate-heart-rise {
+  animation: heartRise var(--heart-duration, 12s) ease-in-out infinite;
+  animation-delay: var(--heart-delay, 0s);
+}
+
+/* Realistic candle flame flicker */
+@keyframes candleFlicker {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1) skewX(0deg);
+    filter: drop-shadow(0 0 10px rgba(255, 196, 80, 0.95));
+  }
+  25% {
+    transform: scaleX(0.92) scaleY(1.08) skewX(-3deg);
+    filter: drop-shadow(0 0 14px rgba(255, 175, 50, 1));
+  }
+  50% {
+    transform: scaleX(1.04) scaleY(0.95) skewX(2deg);
+    filter: drop-shadow(0 0 11px rgba(255, 210, 110, 0.9));
+  }
+  75% {
+    transform: scaleX(0.96) scaleY(1.05) skewX(3deg);
+    filter: drop-shadow(0 0 15px rgba(255, 180, 60, 1));
+  }
+}
+
+.animate-flame {
+  transform-origin: bottom center;
+  animation: candleFlicker 1.1s ease-in-out infinite;
+}
+
+@keyframes candleHalo {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.16);
+  }
+}
+
+.animate-candle-halo {
+  animation: candleHalo 1.8s ease-in-out infinite;
+}
+
+/* Candle blow-out smoke wisps */
+@keyframes smokeWisp {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.5);
+    opacity: 0.85;
+  }
+  40% {
+    transform: translateY(-28px) translateX(var(--smoke-x, 8px)) scale(1.1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-72px) translateX(calc(var(--smoke-x, 8px) * -1.2)) scale(1.8);
+    opacity: 0;
+  }
+}
+
+.animate-smoke {
+  animation: smokeWisp 2.2s ease-out forwards;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #09070b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.65);
+}
+
+/* Pause CSS animations cleanly when experience is paused */
+.paused-animations *,
+.paused-animations *::before,
+.paused-animations *::after {
+  animation-play-state: paused !important;
+}
