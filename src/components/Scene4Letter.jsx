@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { usePausableElapsed } from '../hooks/usePausableTimeline';
-import { playOpenSurpriseChime } from '../utils/romanticAudio';
 
 const LETTER_PARAGRAPHS = [
   'Happy Birthday, Huzaifa Khan! ❤️',
@@ -16,17 +15,11 @@ const LETTER_PARAGRAPHS = [
 const TOTAL_CHARS = LETTER_PARAGRAPHS.reduce((sum, p) => sum + p.length, 0);
 
 /**
- * Scene 4 – Romantic Birthday Letter
- * Timeline (pausable):
- * 0.0s - 1.5s : Envelope flap opens & burgundy gold-bordered card unfolds smoothly
- * 1.5s - 13.5s: Elegant character-by-character typing reveal (~38 chars/sec)
- * 13.5s - 19.5s: Comfortable reading pause
- * 19.5s       : Auto-transition to Scene 5
+ * Scene 4 – Romantic Birthday Letter (Ivory, Blush Rose & Champagne Gold Card)
  */
 export default function Scene4Letter({ isPaused, onComplete }) {
   const elapsedMs = usePausableElapsed(isPaused, true, 'scene-4', 50);
   const completedRef = useRef(false);
-  const chimePlayedRef = useRef(false);
 
   const isCardOpen = elapsedMs >= 650;
   const typingElapsed = Math.max(0, elapsedMs - 1450);
@@ -34,21 +27,12 @@ export default function Scene4Letter({ isPaused, onComplete }) {
   const typingDone = charsRevealed >= TOTAL_CHARS;
 
   useEffect(() => {
-    if (isCardOpen && !chimePlayedRef.current) {
-      chimePlayedRef.current = true;
-      playOpenSurpriseChime();
-    }
-  }, [isCardOpen]);
-
-  useEffect(() => {
-    // Allow ~6s after full message is typed before transitioning
     if (elapsedMs >= 19800 && !completedRef.current) {
       completedRef.current = true;
       onComplete();
     }
   }, [elapsedMs, onComplete]);
 
-  // Slice cumulative character count across paragraphs
   let remaining = charsRevealed;
   const renderedParagraphs = LETTER_PARAGRAPHS.map((text) => {
     if (remaining <= 0) return '';
@@ -66,8 +50,8 @@ export default function Scene4Letter({ isPaused, onComplete }) {
       transition={{ duration: 0.9, ease: 'easeInOut' }}
       className="relative min-h-screen w-full flex items-center justify-center px-4 py-14 sm:py-16 overflow-hidden"
     >
-      <div className="relative z-10 w-full max-w-2xl perspective-[1400px]">
-        {/* Envelope Flap Opening Animation Above Card */}
+      <div className="relative z-10 w-full max-w-2xl mx-auto perspective-[1400px]">
+        {/* Envelope Flap Opening Animation */}
         <motion.div
           initial={{ rotateX: 0, opacity: 1 }}
           animate={{
@@ -76,10 +60,10 @@ export default function Scene4Letter({ isPaused, onComplete }) {
           }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           style={{ transformOrigin: 'top center' }}
-          className="pointer-events-none absolute -top-2 inset-x-4 h-28 z-20 rounded-t-2xl border border-champagne/50 bg-gradient-to-b from-[#5A1124] to-[#340814] shadow-2xl"
+          className="pointer-events-none absolute -top-2 inset-x-4 h-28 z-20 rounded-t-2xl border border-champagne/45 bg-gradient-to-b from-[#FCEBEF] to-[#F4D3DC] shadow-luxury-card"
         />
 
-        {/* Luxury Dark Burgundy & Gold Invitation Card */}
+        {/* Ivory, Blush Rose & Champagne Gold Letter Card */}
         <motion.article
           initial={{ opacity: 0, y: 42, scale: 0.92, rotateX: 16 }}
           animate={{
@@ -89,25 +73,25 @@ export default function Scene4Letter({ isPaused, onComplete }) {
             rotateX: 0,
           }}
           transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-2xl bg-gradient-to-b from-[#450B1A]/95 via-[#2C0712]/95 to-[#16070D]/95 border border-champagne/65 px-6 py-8 sm:px-12 sm:py-11 shadow-luxury-card backdrop-blur-md"
+          className="relative rounded-2xl bg-gradient-to-b from-white/90 via-[#FFF9F4]/90 to-[#FDF0F3]/90 border border-champagne/55 px-6 py-8 sm:px-12 sm:py-11 shadow-luxury-card backdrop-blur-xl"
         >
           {/* Double Inner Champagne Gold Frame */}
           <div className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-xl border border-champagne/30" />
-          <div className="pointer-events-none absolute inset-4 sm:inset-5 rounded-lg border border-champagne/15" />
+          <div className="pointer-events-none absolute inset-4 sm:inset-5 rounded-lg border border-rose/15" />
 
           {/* Corner Gold Ornaments */}
-          <div className="pointer-events-none absolute top-5 left-5 sm:top-6 sm:left-6 w-5 h-5 border-t-2 border-l-2 border-champagne/70" />
-          <div className="pointer-events-none absolute top-5 right-5 sm:top-6 sm:right-6 w-5 h-5 border-t-2 border-r-2 border-champagne/70" />
-          <div className="pointer-events-none absolute bottom-5 left-5 sm:bottom-6 sm:left-6 w-5 h-5 border-b-2 border-l-2 border-champagne/70" />
-          <div className="pointer-events-none absolute bottom-5 right-5 sm:bottom-6 sm:right-6 w-5 h-5 border-b-2 border-r-2 border-champagne/70" />
+          <div className="pointer-events-none absolute top-5 left-5 sm:top-6 sm:left-6 w-5 h-5 border-t-2 border-l-2 border-champagne/65" />
+          <div className="pointer-events-none absolute top-5 right-5 sm:top-6 sm:right-6 w-5 h-5 border-t-2 border-r-2 border-champagne/65" />
+          <div className="pointer-events-none absolute bottom-5 left-5 sm:bottom-6 sm:left-6 w-5 h-5 border-b-2 border-l-2 border-champagne/65" />
+          <div className="pointer-events-none absolute bottom-5 right-5 sm:bottom-6 sm:right-6 w-5 h-5 border-b-2 border-r-2 border-champagne/65" />
 
           {/* Top Small Crest */}
           <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="w-10 h-[1px] bg-gradient-to-r from-transparent to-champagne/70" />
-            <span className="text-[11px] uppercase tracking-[0.34em] text-champagne-pale/90">
+            <span className="w-10 h-[1px] bg-gradient-to-r from-transparent to-champagne/80" />
+            <span className="text-[11px] uppercase tracking-[0.34em] text-rose-deep font-medium">
               For Huzaifa
             </span>
-            <span className="w-10 h-[1px] bg-gradient-to-l from-transparent to-champagne/70" />
+            <span className="w-10 h-[1px] bg-gradient-to-l from-transparent to-champagne/80" />
           </div>
 
           {/* Typed Romantic Letter Body */}
@@ -128,13 +112,13 @@ export default function Scene4Letter({ isPaused, onComplete }) {
                     isGreeting
                       ? 'font-serif text-xl sm:text-2xl font-semibold text-gold-shimmer pb-1'
                       : isSignature
-                      ? 'font-serif italic text-lg sm:text-xl text-champagne-pale whitespace-pre-line pt-2'
-                      : 'text-[13.5px] sm:text-[15px] leading-relaxed text-ivory/92 font-light'
+                      ? 'font-serif italic text-lg sm:text-xl text-rose-deep whitespace-pre-line pt-2'
+                      : 'text-[13.5px] sm:text-[15px] leading-relaxed text-espresso font-normal'
                   }
                 >
                   {visibleText || '\u00A0'}
                   {isCurrentlyTypingHere && (
-                    <span className="inline-block w-[1.5px] h-4 ml-0.5 align-middle bg-champagne-pale animate-pulse" />
+                    <span className="inline-block w-[1.5px] h-4 ml-0.5 align-middle bg-rose animate-pulse" />
                   )}
                 </p>
               );

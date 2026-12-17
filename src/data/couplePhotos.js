@@ -1,58 +1,64 @@
 /**
- * Replaceable Romantic Couple Photo Slideshow Data
- * -------------------------------------------------
- * To replace any placeholder photo with your own real couple photos:
- * 1. Replace the image files inside `public/images/` (couple-1.jpg .. couple-6.jpg)
- *    keeping the same filenames, OR
- * 2. Update the `src` and `caption` fields below.
+ * Romantic Couple Slideshow Data
+ * ------------------------------
+ * Features the uploaded romantic couple moments stored in `public/images/`.
+ * To replace any image, swap the file in `public/images/` or update `src` below.
  */
 export const COUPLE_PHOTOS = [
   {
-    id: 'walking-together',
+    id: 'evening-walk',
     src: '/images/couple-1.jpg',
-    alt: 'Couple walking together under warm evening lights',
-    sceneLabel: 'Walking Together',
-    caption: 'Every step feels lighter when I am walking beside you.',
-    focalPoint: 'center 30%',
+    alt: 'Couple walking hand-in-hand under glowing streetlamps and moonlight',
+    sceneLabel: 'Evening Walk',
+    caption: 'Every step feels lighter when I am walking hand-in-hand with you.',
+    focalPoint: 'center 24%',
   },
   {
     id: 'holding-hands',
     src: '/images/couple-2.jpg',
-    alt: 'Couple holding hands in warm candlelight',
+    alt: 'Couple gently holding hands across a table',
     sceneLabel: 'Holding Hands',
-    caption: 'In your hand, I found my favorite place in the world.',
+    caption: 'In your hand, I found my safest and happiest place in the world.',
     focalPoint: 'center center',
   },
   {
-    id: 'romantic-sunset',
+    id: 'floral-bloom',
     src: '/images/couple-3.jpg',
-    alt: 'Couple embracing by calm water at twilight sunset',
-    sceneLabel: 'Romantic Sunset',
-    caption: 'Golden skies fade, yet every evening with you stays timeless.',
-    focalPoint: 'center 35%',
+    alt: 'Romantic couple portrait with a soft white flower bouquet',
+    sceneLabel: 'With Flowers',
+    caption: 'Like fresh blooms in warm light, you bring gentle beauty to my days.',
+    focalPoint: 'center 20%',
   },
   {
-    id: 'sitting-together',
+    id: 'sunlit-smile',
     src: '/images/couple-4.jpg',
-    alt: 'Couple sitting together under warm terrace lights',
-    sceneLabel: 'Quiet Evenings',
-    caption: 'Soft lights, quiet nights, and nowhere else I would rather be.',
-    focalPoint: 'center 25%',
+    alt: 'Couple smiling together in warm sunlit greenery',
+    sceneLabel: 'Warm Sunlight',
+    caption: 'Your smile turns ordinary afternoons into my favorite memories.',
+    focalPoint: 'center 22%',
   },
   {
-    id: 'under-the-stars',
+    id: 'starry-sky',
     src: '/images/couple-5.jpg',
-    alt: 'Couple silhouette embracing under a starry night sky',
+    alt: 'Couple sitting beneath a tree looking up at the starry night sky',
     sceneLabel: 'Under The Stars',
-    caption: 'Under a thousand stars, my heart only searches for you.',
-    focalPoint: 'center 55%',
+    caption: 'Under a thousand quiet stars, my heart always points to you.',
+    focalPoint: 'center 62%',
   },
   {
-    id: 'candid-moments',
+    id: 'sky-lanterns',
     src: '/images/couple-6.jpg',
-    alt: 'Romantic candid moment over candlelit dinner',
-    sceneLabel: 'Candid Moments',
-    caption: 'Your smile is the warmest light in every room we share.',
-    focalPoint: 'center 30%',
+    alt: 'Couple releasing glowing sky lanterns into the evening sky',
+    sceneLabel: 'Glowing Lanterns',
+    caption: 'Every wish I send into the sky carries your name, Huzaifa.',
+    focalPoint: 'center 42%',
+  },
+  {
+    id: 'warm-embrace',
+    src: '/images/couple-7.jpg',
+    alt: 'Warm cozy romantic embrace in cream and blush sweaters',
+    sceneLabel: 'Warm Embrace',
+    caption: 'Today and always, my heart is happiest right here with you.',
+    focalPoint: 'center 22%',
   },
 ];

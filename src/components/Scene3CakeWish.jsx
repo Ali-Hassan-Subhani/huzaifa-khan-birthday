@@ -3,14 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import LuxuryCake from './LuxuryCake';
 import { usePausableElapsed } from '../hooks/usePausableTimeline';
-import { playWishSparkleChime } from '../utils/romanticAudio';
 import { triggerWishCelebrationConfetti } from '../utils/celebrationEffects';
 
 /**
  * Scene 3 – Birthday Cake Surprise
- * Displays a large realistic birthday cake with glowing candles and an interactive "Make a Wish" button.
- * Clicking extinguishes candles with rising smoke wisps + golden particles + "May all your dreams come true, Huzaifa!",
- * then automatically transitions to Scene 4.
  */
 export default function Scene3CakeWish({ isPaused, onComplete }) {
   const [wishMade, setWishMade] = useState(false);
@@ -21,18 +17,15 @@ export default function Scene3CakeWish({ isPaused, onComplete }) {
   const handleMakeWish = () => {
     if (wishMade) return;
     setWishMade(true);
-    playWishSparkleChime();
     triggerWishCelebrationConfetti();
   };
 
-  // Gentle hands-free fallback if untouched for 18s so full auto-flow always completes
   useEffect(() => {
     if (!wishMade && idleElapsedMs >= 18000) {
       handleMakeWish();
     }
   }, [idleElapsedMs, wishMade]);
 
-  // Auto-advance to Scene 4 ~4.6s after wish is made
   useEffect(() => {
     if (wishMade && postWishElapsedMs >= 4600 && !completedRef.current) {
       completedRef.current = true;
@@ -54,7 +47,7 @@ export default function Scene3CakeWish({ isPaused, onComplete }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="text-xs sm:text-sm uppercase tracking-[0.32em] text-champagne-light/85 mb-2"
+          className="text-xs sm:text-sm uppercase tracking-[0.32em] text-rose-deep/90 font-medium mb-2"
         >
           Close Your Eyes
         </motion.p>
@@ -63,12 +56,12 @@ export default function Scene3CakeWish({ isPaused, onComplete }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.8 }}
-          className="font-serif text-3xl sm:text-5xl text-ivory mb-8 sm:mb-10"
+          className="font-serif text-3xl sm:text-5xl text-espresso mb-8 sm:mb-10"
         >
           {wishMade ? 'Your Wish Is In The Stars' : 'Make A Birthday Wish'}
         </motion.h2>
 
-        {/* Large Realistic Cake */}
+        {/* Large Cake */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -93,15 +86,15 @@ export default function Scene3CakeWish({ isPaused, onComplete }) {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                whileHover={{ scale: 1.04 }}
+                whileHover={{ scale: 1.04, y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="group relative inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-champagne/75 text-champagne-pale font-medium text-sm sm:text-base shadow-[0_0_30px_rgba(212,175,55,0.28),0_0_35px_rgba(122,28,50,0.55)] overflow-hidden"
+                className="group relative inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full border border-champagne/65 text-white font-medium text-sm sm:text-base shadow-rose-glow overflow-hidden transition-all"
                 style={{
                   background:
-                    'linear-gradient(135deg, #4A0E1C 0%, #7A1C32 50%, #4A0E1C 100%)',
+                    'linear-gradient(135deg, #B76E79 0%, #9E5260 50%, #B76E79 100%)',
                 }}
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-champagne/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                 <Sparkles className="w-4 h-4 text-champagne-pale relative z-10" />
                 <span className="relative z-10 tracking-wide">Make a Wish</span>
               </motion.button>
@@ -111,7 +104,7 @@ export default function Scene3CakeWish({ isPaused, onComplete }) {
                 initial={{ opacity: 0, y: 16, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                className="px-6 py-4 rounded-2xl bg-burgundy-deep/55 border border-champagne/40 backdrop-blur-md shadow-gold-glow"
+                className="px-7 py-4 rounded-2xl bg-white/75 border border-champagne/45 backdrop-blur-md shadow-luxury-card"
               >
                 <p className="font-serif italic text-xl sm:text-3xl text-gold-shimmer">
                   May all your dreams come true, Huzaifa!

@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from 'react';
 
-const FIREWORK_COLORS = [
-  '#F3E5AB', // Pale Champagne
-  '#D4AF37', // Gold
-  '#E8C97B', // Warm Gold
-  '#B83253', // Wine Rose
-  '#E09F7D', // Rose Bronze
+const LIGHT_FIREWORK_COLORS = [
+  '#C89D3C', // Champagne Gold
+  '#B76E79', // Muted Rose
+  '#D99B4E', // Warm Amber Gold
+  '#964E5B', // Deep Rose
+  '#DFBA62', // Soft Gold
 ];
 
 export default function LuxuryFireworks() {
@@ -34,42 +34,38 @@ export default function LuxuryFireworks() {
       rockets.push({
         x: width * (0.16 + Math.random() * 0.68),
         y: height + 10,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy: -(height * 0.011 + Math.random() * 3.2),
+        vx: (Math.random() - 0.5) * 1.3,
+        vy: -(height * 0.011 + Math.random() * 3.0),
         targetY: height * (0.16 + Math.random() * 0.34),
-        color: FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)],
+        color: LIGHT_FIREWORK_COLORS[Math.floor(Math.random() * LIGHT_FIREWORK_COLORS.length)],
       });
     };
 
     const explode = (x, y, baseColor) => {
-      const count = 46;
+      const count = 42;
       for (let i = 0; i < count; i += 1) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-        const speed = 1.4 + Math.random() * 3.8;
+        const speed = 1.4 + Math.random() * 3.5;
         sparks.push({
           x,
           y,
+          trail: [],
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          alpha: 1,
-          decay: 0.012 + Math.random() * 0.01,
-          size: 1.5 + Math.random() * 1.8,
-          color: Math.random() > 0.35 ? baseColor : '#F8EDC2',
+          alpha: 0.95,
+          decay: 0.013 + Math.random() * 0.01,
+          size: 1.6 + Math.random() * 1.7,
+          color: Math.random() > 0.3 ? baseColor : '#C89D3C',
         });
       }
     };
 
-    // Initial pair of celebratory fireworks
     spawnRocket();
     setTimeout(spawnRocket, 550);
-    const launchTimer = setInterval(spawnRocket, 1450);
+    const launchTimer = setInterval(spawnRocket, 1500);
 
     const render = () => {
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
-      ctx.fillRect(0, 0, width, height);
-
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.clearRect(0, 0, width, height);
 
       for (let i = rockets.length - 1; i >= 0; i -= 1) {
         const r = rockets[i];
@@ -78,7 +74,7 @@ export default function LuxuryFireworks() {
         r.vy += 0.03;
 
         ctx.beginPath();
-        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+        ctx.arc(r.x, r.y, 2.3, 0, Math.PI * 2);
         ctx.fillStyle = r.color;
         ctx.fill();
 
@@ -90,8 +86,11 @@ export default function LuxuryFireworks() {
 
       for (let i = sparks.length - 1; i >= 0; i -= 1) {
         const s = sparks[i];
+        s.trail.push({ x: s.x, y: s.y });
+        if (s.trail.length > 5) s.trail.shift();
+
         s.vx *= 0.982;
-        s.vy = s.vy * 0.982 + 0.045;
+        s.vy = s.vy * 0.982 + 0.042;
         s.x += s.vx;
         s.y += s.vy;
         s.alpha -= s.decay;
@@ -99,6 +98,16 @@ export default function LuxuryFireworks() {
         if (s.alpha <= 0) {
           sparks.splice(i, 1);
           continue;
+        }
+
+        // Draw delicate light-theme trail
+        for (let t = 0; t < s.trail.length; t += 1) {
+          const pt = s.trail[t];
+          ctx.globalAlpha = s.alpha * ((t + 1) / s.trail.length) * 0.45;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, s.size * 0.75, 0, Math.PI * 2);
+          ctx.fillStyle = s.color;
+          ctx.fill();
         }
 
         ctx.globalAlpha = s.alpha;

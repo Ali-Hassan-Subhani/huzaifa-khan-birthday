@@ -1,25 +1,18 @@
-# Huzaifa Khan – Premium Romantic Birthday Surprise Website
+# Huzaifa Khan – Romantic Birthday Surprise Website
 
-A dark, luxury romantic birthday surprise experience built with React, Vite, Tailwind CSS, Framer Motion, and Lucide Icons.
+An elegant, light-aesthetic romantic birthday surprise experience built with React, Vite, Tailwind CSS, Framer Motion, and Lucide Icons.
 
-## Features
-- **Scene 1 – Welcome Screen**: Dark burgundy & champagne-gold sealed invitation with floating luxury balloons, glowing particles, twinkling stars, and continuous romantic ambient music on entry.
-- **Scene 2 – Countdown & Reveal**: Cinematic `3, 2, 1` countdown followed by the `"HAPPY BIRTHDAY HUZAIFA KHAN ❤️"` reveal, rising balloons, confetti, and animated candle lighting.
-- **Scene 3 – Birthday Cake Surprise**: Large dark-velvet & gold cake with interactive `"Make a Wish"` blow-out, rising smoke wisps, and golden celebration particles.
-- **Scene 4 – Romantic Birthday Letter**: 3D opening burgundy-and-gold card with smooth letter reveal animation.
-- **Scene 5 – Romantic Couple Photo Slideshow**: 6 preloaded dark romantic scenes with fade, zoom, and subtle parallax transitions every 5 seconds.
-- **Scene 6 – Final Birthday Surprise**: Floating hearts, golden particles, custom canvas fireworks, replay control, and downloadable QR code pass.
+## Visual Theme & Features
+- **Light Romantic Palette**: Warm ivory, cream, soft blush pink, champagne gold, muted rose, frosted glass cards, delicate fairy lights, falling rose petals, and subtle sparkles.
+- **Scene 1 – Welcome Screen**: Frosted ivory & blush invitation with floral corners, hovering pearl/blush/gold balloons, and `"Open Your Surprise ❤️"` starting continuous ambient piano music.
+- **Scene 2 – Countdown & Reveal**: Cinematic `3, 2, 1` countdown followed by `"HAPPY BIRTHDAY HUZAIFA KHAN ❤️"`, rising balloons, blush-gold confetti, and staggered candle lighting.
+- **Scene 3 – Birthday Cake Surprise**: Large ivory, blush-rose & champagne-gold two-tier cake with interactive `"Make a Wish"`, candle blow-out smoke wisps, and celebration sparkles.
+- **Scene 4 – Romantic Birthday Letter**: 3D opening blush-ivory envelope & champagne-bordered card with smooth letter reveal animation.
+- **Scene 5 – Romantic Couple Slideshow**: 7 preloaded romantic couple visuals (`public/images/couple-1.jpg`–`couple-7.jpg`) in a portrait-friendly frosted glass showcase with smooth fade, zoom, and subtle parallax transitions.
+- **Scene 6 – Final Birthday Surprise**: Floating hearts, falling petals, champagne-rose canvas fireworks, replay control, and downloadable PNG QR code pass.
 
-## Replacing Placeholder Couple Photos
-All slideshow images are stored locally in `public/images/`:
-- `public/images/couple-1.jpg`
-- `public/images/couple-2.jpg`
-- `public/images/couple-3.jpg`
-- `public/images/couple-4.jpg`
-- `public/images/couple-5.jpg`
-- `public/images/couple-6.jpg`
-
-To use your own photos, simply replace those files in `public/images/` or edit `src/data/couplePhotos.js`.
+## Replacing Slideshow Images
+Slideshow images are stored locally in `public/images/` (`couple-1.jpg` through `couple-7.jpg`) and configured in `src/data/couplePhotos.js`.
 
 ## Development & Deployment
 ```bash
@@ -28,4 +21,4 @@ npm run dev
 npm run build
 ```
 
-After deploying (e.g., to Vercel, Netlify, or Cloudflare Pages), open the deployed URL, click the **QR Code** icon in the top-right controls (or **Download QR Code** on the final screen), and save the luxury PNG QR pass.
+After deploying, open the deployed URL, click the **QR Code** icon in the top-right controls (or **Download QR Code** on the final screen), and download the high-contrast PNG QR pass.

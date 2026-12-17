@@ -5,8 +5,8 @@
 @layer base {
   html,
   body {
-    background-color: #09070b;
-    color: #f5efe6;
+    background-color: #fffbf4;
+    color: #3b262b;
     font-family: 'Poppins', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
@@ -20,7 +20,7 @@
   }
 }
 
-/* Luxury gold text shimmer */
+/* Warm Champagne & Muted Rose Shimmer for Light Aesthetic */
 @keyframes goldShimmer {
   0% {
     background-position: -200% center;
@@ -33,51 +33,51 @@
 .text-gold-shimmer {
   background: linear-gradient(
     110deg,
-    #c59b27 0%,
-    #f3e5ab 25%,
-    #d4af37 50%,
-    #f7ebc0 75%,
-    #c59b27 100%
+    #8c6220 0%,
+    #c89d3c 24%,
+    #a95c68 50%,
+    #d6b25e 74%,
+    #8c6220 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: goldShimmer 6s linear infinite;
+  animation: goldShimmer 7s linear infinite;
 }
 
-/* Star twinkle */
-@keyframes starTwinkle {
+/* Delicate Fairy-Light & Sparkle Twinkle */
+@keyframes sparkleTwinkle {
   0%,
   100% {
-    opacity: 0.2;
-    transform: scale(0.8);
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
   }
   50% {
-    opacity: 0.9;
-    transform: scale(1.2);
+    opacity: 0.95;
+    transform: scale(1.2) rotate(18deg);
   }
 }
 
-.animate-star {
-  animation: starTwinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+.animate-sparkle {
+  animation: sparkleTwinkle var(--twinkle-duration, 4s) ease-in-out infinite;
   animation-delay: var(--twinkle-delay, 0s);
 }
 
-/* Ambient golden particle drift */
+/* Soft Champagne Dust Drift */
 @keyframes particleDrift {
   0% {
     transform: translateY(0px) translateX(0px) scale(0.8);
     opacity: 0;
   }
   20% {
-    opacity: var(--particle-opacity, 0.65);
+    opacity: var(--particle-opacity, 0.7);
   }
   80% {
-    opacity: var(--particle-opacity, 0.65);
+    opacity: var(--particle-opacity, 0.7);
   }
   100% {
-    transform: translateY(-110px) translateX(var(--drift-x, 18px)) scale(1.1);
+    transform: translateY(-100px) translateX(var(--drift-x, 18px)) scale(1.08);
     opacity: 0;
   }
 }
@@ -87,20 +87,46 @@
   animation-delay: var(--particle-delay, 0s);
 }
 
-/* Floating luxury balloons */
+/* Realistic Falling Flower Petals */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotateZ(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.85);
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 36px), 48vh, 0) rotateZ(150deg) rotateX(45deg);
+  }
+  88% {
+    opacity: var(--petal-opacity, 0.75);
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 36px) * -0.7), 108vh, 0) rotateZ(310deg) rotateX(80deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petalFall var(--petal-duration, 14s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+/* Floating Luxury Balloons */
 @keyframes balloonRise {
   0% {
     transform: translateY(115vh) translateX(0px) rotate(-2deg);
     opacity: 0;
   }
   10% {
-    opacity: var(--balloon-opacity, 0.85);
+    opacity: var(--balloon-opacity, 0.9);
   }
   50% {
     transform: translateY(45vh) translateX(var(--sway-x, 18px)) rotate(3deg);
   }
   90% {
-    opacity: var(--balloon-opacity, 0.85);
+    opacity: var(--balloon-opacity, 0.9);
   }
   100% {
     transform: translateY(-25vh) translateX(calc(var(--sway-x, 18px) * -0.6)) rotate(-2deg);
@@ -128,20 +154,20 @@
   animation-delay: var(--hover-delay, 0s);
 }
 
-/* Floating romantic hearts */
+/* Floating Romantic Hearts */
 @keyframes heartRise {
   0% {
     transform: translateY(0) translateX(0) scale(0.75) rotate(-6deg);
     opacity: 0;
   }
   15% {
-    opacity: var(--heart-opacity, 0.65);
+    opacity: var(--heart-opacity, 0.6);
   }
   50% {
     transform: translateY(-45vh) translateX(var(--heart-sway, 20px)) scale(1) rotate(6deg);
   }
   85% {
-    opacity: var(--heart-opacity, 0.5);
+    opacity: var(--heart-opacity, 0.45);
   }
   100% {
     transform: translateY(-95vh) translateX(calc(var(--heart-sway, 20px) * -0.8)) scale(0.85) rotate(-4deg);
@@ -154,24 +180,24 @@
   animation-delay: var(--heart-delay, 0s);
 }
 
-/* Realistic candle flame flicker */
+/* Realistic Candle Flame Flicker */
 @keyframes candleFlicker {
   0%,
   100% {
     transform: scaleX(1) scaleY(1) skewX(0deg);
-    filter: drop-shadow(0 0 10px rgba(255, 196, 80, 0.95));
+    filter: drop-shadow(0 0 8px rgba(245, 166, 66, 0.85));
   }
   25% {
     transform: scaleX(0.92) scaleY(1.08) skewX(-3deg);
-    filter: drop-shadow(0 0 14px rgba(255, 175, 50, 1));
+    filter: drop-shadow(0 0 11px rgba(240, 148, 45, 0.95));
   }
   50% {
     transform: scaleX(1.04) scaleY(0.95) skewX(2deg);
-    filter: drop-shadow(0 0 11px rgba(255, 210, 110, 0.9));
+    filter: drop-shadow(0 0 9px rgba(255, 190, 90, 0.85));
   }
   75% {
     transform: scaleX(0.96) scaleY(1.05) skewX(3deg);
-    filter: drop-shadow(0 0 15px rgba(255, 180, 60, 1));
+    filter: drop-shadow(0 0 12px rgba(240, 155, 55, 0.95));
   }
 }
 
@@ -183,11 +209,11 @@
 @keyframes candleHalo {
   0%,
   100% {
-    opacity: 0.48;
+    opacity: 0.45;
     transform: scale(1);
   }
   50% {
-    opacity: 0.8;
+    opacity: 0.78;
     transform: scale(1.16);
   }
 }
@@ -196,15 +222,15 @@
   animation: candleHalo 1.8s ease-in-out infinite;
 }
 
-/* Candle blow-out smoke wisps */
+/* Candle Blow-Out Smoke Wisps (tuned to be visible on light cream backdrop) */
 @keyframes smokeWisp {
   0% {
     transform: translateY(0) translateX(0) scale(0.5);
-    opacity: 0.85;
+    opacity: 0.8;
   }
   40% {
     transform: translateY(-28px) translateX(var(--smoke-x, 8px)) scale(1.1);
-    opacity: 0.55;
+    opacity: 0.5;
   }
   100% {
     transform: translateY(-72px) translateX(calc(var(--smoke-x, 8px) * -1.2)) scale(1.8);
@@ -216,19 +242,19 @@
   animation: smokeWisp 2.2s ease-out forwards;
 }
 
-/* Subtle custom scrollbar */
+/* Soft Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #09070b;
+  background: #fbf6ee;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.35);
+  background: rgba(183, 110, 121, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.65);
+  background: rgba(183, 110, 121, 0.6);
 }
 
 /* Pause CSS animations cleanly when experience is paused */

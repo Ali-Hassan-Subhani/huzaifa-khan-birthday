@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import AmbientBackdrop from './components/AmbientBackdrop';
 import FloatingControls from './components/FloatingControls';
@@ -10,20 +10,20 @@ import Scene4Letter from './components/Scene4Letter';
 import Scene5Slideshow from './components/Scene5Slideshow';
 import Scene6Final from './components/Scene6Final';
 import { COUPLE_PHOTOS } from './data/couplePhotos';
-import {
-  playOpenSurpriseChime,
-  startRomanticMusic,
-  toggleAudioMute,
-} from './utils/romanticAudio';
+
+const BIRTHDAY_AUDIO_SRC = '/audio/birthday-song.mp3';
 
 export default function App() {
   const [currentScene, setCurrentScene] = useState(1);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [isQrOpen, setIsQrOpen] = useState(false);
   const [runId, setRunId] = useState(0);
 
-  // Preload all couple slideshow images immediately so Scene 5 renders with zero loading lag
+  const audioRef = useRef(null);
+
+  // Preload all 7 couple slideshow images immediately so Scene 5 renders with zero loading lag
   useEffect(() => {
     COUPLE_PHOTOS.forEach((photo) => {
       const img = new Image();
@@ -31,17 +31,92 @@ export default function App() {
     });
   }, []);
 
+  // Keep React state synchronized with underlying HTML5 audio element
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return undefined;
+
+    const syncState = () => {
+      setIsMusicPlaying(!audio.paused && !audio.ended);
+      setIsMuted(audio.muted);
+    };
+
+    audio.addEventListener('play', syncState);
+    audio.addEventListener('pause', syncState);
+    audio.addEventListener('volumechange', syncState);
+
+    return () => {
+      audio.removeEventListener('play', syncState);
+      audio.removeEventListener('pause', syncState);
+      audio.removeEventListener('volumechange', syncState);
+    };
+  }, []);
+
+  // Start supplied birthday song synchronously inside user gesture for mobile autoplay compliance
+  const startSuppliedAudio = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.85;
+    audio.muted = false;
+    setIsMuted(false);
+
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          setIsMusicPlaying(true);
+        })
+        .catch(() => {
+          // Mobile browser blocked playback; Play button remains ready for manual tap
+          setIsMusicPlaying(false);
+        });
+    } else {
+      setIsMusicPlaying(!audio.paused);
+    }
+  }, []);
+
   const handleOpenSurprise = useCallback(() => {
-    startRomanticMusic();
-    playOpenSurpriseChime();
+    startSuppliedAudio();
     setIsPaused(false);
     setCurrentScene(2);
+  }, [startSuppliedAudio]);
+
+  const handleToggleMusicPlay = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => setIsMusicPlaying(true))
+          .catch(() => setIsMusicPlaying(false));
+      } else {
+        setIsMusicPlaying(!audio.paused);
+      }
+    } else {
+      audio.pause();
+      setIsMusicPlaying(false);
+    }
   }, []);
 
   const handleToggleMute = useCallback(() => {
-    const nextMuted = toggleAudioMute();
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const nextMuted = !audio.muted;
+    audio.muted = nextMuted;
     setIsMuted(nextMuted);
-  }, []);
+
+    // If unmuting while paused, also resume playback smoothly inside user gesture
+    if (!nextMuted && audio.paused && currentScene >= 2) {
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    }
+  }, [currentScene]);
 
   const handleTogglePause = useCallback(() => {
     setIsPaused((prev) => !prev);
@@ -59,19 +134,30 @@ export default function App() {
 
   return (
     <main
-      className={`relative min-h-screen w-full bg-noir text-ivory overflow-hidden ${
+      className={`relative min-h-screen w-full bg-ivory text-espresso overflow-hidden ${
         isPaused ? 'paused-animations' : ''
       }`}
     >
-      {/* Persistent Dark Luxury Animated Backdrop */}
+      {/* Supplied Birthday Song Audio Player (Persists Across All Scenes) */}
+      <audio
+        ref={audioRef}
+        src={BIRTHDAY_AUDIO_SRC}
+        loop
+        preload="auto"
+        playsInline
+      />
+
+      {/* Persistent Light Romantic Backdrop (Petals, Fairy Lights, Sparkles, Hearts) */}
       <AmbientBackdrop
         showHearts={currentScene === 1 || currentScene === 6}
         intenseGold={currentScene === 2 || currentScene === 6}
       />
 
-      {/* Minimal Top-Right Controls: Mute, Pause/Resume, Replay, QR Code */}
+      {/* Minimal Top-Right Controls: Music Play/Pause, Mute/Unmute, Slideshow Pause/Resume, Replay, QR Code */}
       <FloatingControls
         currentScene={currentScene}
+        isMusicPlaying={isMusicPlaying}
+        onToggleMusicPlay={handleToggleMusicPlay}
         isMuted={isMuted}
         onToggleMute={handleToggleMute}
         isPaused={isPaused}
@@ -87,7 +173,7 @@ export default function App() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="fixed top-5 left-1/2 -translate-x-1/2 z-40 px-4 py-1.5 rounded-full bg-black/65 border border-champagne/35 backdrop-blur-md text-[11px] uppercase tracking-[0.26em] text-champagne-pale"
+            className="fixed top-16 sm:top-5 left-1/2 -translate-x-1/2 z-40 px-4 py-1.5 rounded-full bg-white/85 border border-champagne/45 backdrop-blur-md shadow-sm text-[11px] uppercase tracking-[0.26em] text-rose-deep font-medium"
           >
             Paused
           </motion.div>

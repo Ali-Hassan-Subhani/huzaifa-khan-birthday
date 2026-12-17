@@ -1,12 +1,12 @@
 import confetti from 'canvas-confetti';
 
-const LUXURY_PALETTE = [
-  '#D4AF37', // Champagne Gold
-  '#F3E5AB', // Pale Gold
-  '#E8C97B', // Warm Gold
-  '#7A1C32', // Wine Red
-  '#4A0E1C', // Deep Burgundy
-  '#C98A6B', // Rose Bronze
+const ROMANTIC_LIGHT_PALETTE = [
+  '#C89D3C', // Champagne Gold
+  '#F2DFB0', // Pale Champagne
+  '#F7D7DF', // Soft Blush Pink
+  '#B76E79', // Muted Rose
+  '#E3C376', // Warm Gold
+  '#D99BA7', // Dusty Rose
 ];
 
 export function triggerLuxuryRevealConfetti() {
@@ -16,7 +16,7 @@ export function triggerLuxuryRevealConfetti() {
       spread: 75,
       startVelocity: 38,
       origin: { y: 0.62 },
-      colors: LUXURY_PALETTE,
+      colors: ROMANTIC_LIGHT_PALETTE,
       ticks: 220,
       scalar: 0.95,
     });
@@ -27,7 +27,7 @@ export function triggerLuxuryRevealConfetti() {
         angle: 60,
         spread: 55,
         origin: { x: 0.1, y: 0.65 },
-        colors: LUXURY_PALETTE,
+        colors: ROMANTIC_LIGHT_PALETTE,
         ticks: 200,
       });
       confetti({
@@ -35,12 +35,12 @@ export function triggerLuxuryRevealConfetti() {
         angle: 120,
         spread: 55,
         origin: { x: 0.9, y: 0.65 },
-        colors: LUXURY_PALETTE,
+        colors: ROMANTIC_LIGHT_PALETTE,
         ticks: 200,
       });
     }, 320);
   } catch {
-    // Non-fatal if canvas-confetti is unavailable in headless environments
+    // Non-fatal if canvas-confetti is unavailable
   }
 }
 
@@ -51,7 +51,7 @@ export function triggerWishCelebrationConfetti() {
       spread: 85,
       startVelocity: 32,
       origin: { y: 0.56 },
-      colors: ['#D4AF37', '#F3E5AB', '#E8C97B', '#96233E'],
+      colors: ROMANTIC_LIGHT_PALETTE,
       ticks: 190,
       scalar: 0.9,
     });

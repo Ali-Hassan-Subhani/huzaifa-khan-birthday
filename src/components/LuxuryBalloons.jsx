@@ -2,29 +2,29 @@ import React, { useMemo } from 'react';
 
 const BALLOON_THEMES = [
   {
-    name: 'burgundy',
-    gradient: 'radial-gradient(circle at 32% 28%, #8F243D 0%, #580F22 52%, #24040D 100%)',
-    glow: 'rgba(122, 28, 50, 0.35)',
+    name: 'blush',
+    gradient: 'radial-gradient(circle at 32% 28%, #FFF5F7 0%, #F4C4CF 52%, #D490A0 100%)',
+    glow: 'rgba(212, 144, 160, 0.28)',
   },
   {
     name: 'champagne',
-    gradient: 'radial-gradient(circle at 32% 28%, #F8EDC2 0%, #D4AF37 52%, #7D5E12 100%)',
-    glow: 'rgba(212, 175, 55, 0.3)',
+    gradient: 'radial-gradient(circle at 32% 28%, #FFFDF5 0%, #EED492 52%, #C29634 100%)',
+    glow: 'rgba(200, 157, 60, 0.25)',
   },
   {
-    name: 'noir',
-    gradient: 'radial-gradient(circle at 32% 28%, #3A3240 0%, #19141C 58%, #070508 100%)',
-    glow: 'rgba(212, 175, 55, 0.16)',
+    name: 'ivory',
+    gradient: 'radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F7EFE3 56%, #DECDB8 100%)',
+    glow: 'rgba(183, 148, 120, 0.22)',
   },
   {
-    name: 'wine',
-    gradient: 'radial-gradient(circle at 32% 28%, #A32A48 0%, #6A142B 55%, #2D0611 100%)',
-    glow: 'rgba(150, 35, 62, 0.35)',
+    name: 'muted-rose',
+    gradient: 'radial-gradient(circle at 32% 28%, #F8DCE1 0%, #CC828F 54%, #9A5260 100%)',
+    glow: 'rgba(183, 110, 121, 0.26)',
   },
   {
-    name: 'plum',
-    gradient: 'radial-gradient(circle at 32% 28%, #522866 0%, #2B1238 58%, #12061A 100%)',
-    glow: 'rgba(82, 40, 102, 0.32)',
+    name: 'cream-peach',
+    gradient: 'radial-gradient(circle at 32% 28%, #FFF9F2 0%, #F4D8CA 54%, #D2A391 100%)',
+    glow: 'rgba(210, 163, 145, 0.24)',
   },
 ];
 
@@ -76,26 +76,26 @@ export default function LuxuryBalloons({ mode = 'hover', count = 8 }) {
             '--hover-duration': b.hoverDuration,
             '--hover-delay': b.hoverDelay,
             '--sway-x': b.swayX,
-            '--balloon-opacity': '0.86',
+            '--balloon-opacity': '0.9',
           }}
         >
           <div
             className="relative flex flex-col items-center"
             style={{ transform: `scale(${b.scale})` }}
           >
-            {/* Glossy Balloon Sphere */}
+            {/* Pearl Glossy Balloon Sphere */}
             <div
-              className="relative w-14 h-[70px] rounded-[50%_50%_47%_47%/56%_56%_44%_44%] border border-white/10"
+              className="relative w-14 h-[70px] rounded-[50%_50%_47%_47%/56%_56%_44%_44%] border border-white/55"
               style={{
                 background: b.theme.gradient,
-                boxShadow: `0 16px 35px ${b.theme.glow}, inset -6px -10px 18px rgba(0,0,0,0.45)`,
+                boxShadow: `0 14px 28px ${b.theme.glow}, inset -5px -8px 14px rgba(130, 78, 88, 0.16)`,
               }}
             >
-              {/* Specular reflection */}
+              {/* Soft Specular Reflection */}
               <div
-                className="absolute top-2.5 left-3 w-3.5 h-6 rounded-full opacity-45 rotate-[18deg]"
+                className="absolute top-2.5 left-3 w-3.5 h-6 rounded-full opacity-70 rotate-[18deg]"
                 style={{
-                  background: 'linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 100%)',
+                  background: 'linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 100%)',
                 }}
               />
             </div>
@@ -106,18 +106,18 @@ export default function LuxuryBalloons({ mode = 'hover', count = 8 }) {
               style={{ background: b.theme.gradient }}
             />
 
-            {/* Champagne gold ribbon */}
+            {/* Champagne Gold Ribbon */}
             <svg
               width="18"
               height="68"
               viewBox="0 0 18 68"
               fill="none"
-              className="opacity-55 -mt-0.5"
+              className="opacity-65 -mt-0.5"
             >
               <path
                 d="M9 0 C4 16, 14 30, 8 46 C4 56, 11 62, 9 68"
-                stroke="#D4AF37"
-                strokeWidth="1"
+                stroke="#C89D3C"
+                strokeWidth="1.1"
                 strokeLinecap="round"
               />
             </svg>

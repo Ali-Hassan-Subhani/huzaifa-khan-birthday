@@ -18,25 +18,25 @@ export default function Scene6Final({ onReplay, onOpenQr }) {
       transition={{ duration: 1.0, ease: 'easeInOut' }}
       className="relative min-h-screen w-full flex items-center justify-center px-4 py-14 overflow-hidden"
     >
-      {/* Luxury Golden & Wine Fireworks */}
+      {/* Champagne & Muted Rose Celebration Fireworks */}
       <LuxuryFireworks />
 
-      {/* Center Final Romantic Card */}
+      {/* Center Final Romantic Glass Card */}
       <motion.div
         initial={{ opacity: 0, y: 24, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-2xl rounded-2xl bg-gradient-to-b from-[#3A0A17]/80 via-[#190910]/85 to-[#0C070B]/90 border border-champagne/45 p-8 sm:p-12 text-center shadow-luxury-card backdrop-blur-md"
+        className="relative z-10 w-full max-w-2xl mx-auto rounded-2xl bg-gradient-to-b from-white/85 via-[#FFF8F5]/88 to-[#FDF0F3]/90 border border-champagne/50 p-8 sm:p-12 text-center shadow-luxury-card backdrop-blur-xl"
       >
-        <div className="pointer-events-none absolute inset-3 rounded-xl border border-champagne/20" />
+        <div className="pointer-events-none absolute inset-3 rounded-xl border border-champagne/25" />
 
-        {/* Pulsing Romantic Emblem */}
+        {/* Pulsing Muted Rose Heart Emblem */}
         <motion.div
           animate={{ scale: [1, 1.08, 1] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-          className="mx-auto mb-6 w-14 h-14 rounded-full bg-burgundy/80 border border-champagne/55 flex items-center justify-center shadow-gold-glow"
+          className="mx-auto mb-6 w-14 h-14 rounded-full bg-blush-pale border border-champagne/55 flex items-center justify-center shadow-rose-glow"
         >
-          <Heart className="w-6 h-6 text-champagne-pale fill-wine-light" />
+          <Heart className="w-6 h-6 text-rose-deep fill-rose" />
         </motion.div>
 
         <motion.h1
@@ -59,7 +59,7 @@ export default function Scene6Final({ onReplay, onOpenQr }) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.55, duration: 0.9 }}
-          className="text-sm sm:text-lg text-ivory/90 font-light leading-relaxed max-w-xl mx-auto mb-9"
+          className="text-sm sm:text-lg text-espresso-muted font-normal leading-relaxed max-w-xl mx-auto mb-9"
         >
           May your smile never fade and may every new year of your life be more beautiful than the last.
         </motion.p>
@@ -71,23 +71,31 @@ export default function Scene6Final({ onReplay, onOpenQr }) {
           transition={{ delay: 0.85, duration: 0.7 }}
           className="relative z-10 flex flex-wrap items-center justify-center gap-3.5"
         >
-          <button
+          <motion.button
             type="button"
             onClick={onReplay}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#4A0E1C] via-[#7A1C32] to-[#4A0E1C] border border-champagne/60 text-xs sm:text-sm font-medium text-champagne-pale shadow-wine-glow hover:brightness-110 active:scale-[0.98] transition"
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-champagne/60 text-xs sm:text-sm font-medium text-white shadow-rose-glow transition"
+            style={{
+              background:
+                'linear-gradient(135deg, #B76E79 0%, #9E5260 50%, #B76E79 100%)',
+            }}
           >
             <RotateCcw className="w-4 h-4" />
             <span>Replay Experience</span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
             onClick={onOpenQr}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black/50 border border-champagne/35 text-xs sm:text-sm font-medium text-ivory hover:border-champagne/70 hover:text-champagne-pale active:scale-[0.98] transition"
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/80 border border-champagne/50 text-xs sm:text-sm font-medium text-espresso hover:bg-blush-pale hover:border-rose/50 transition shadow-sm"
           >
-            <QrCode className="w-4 h-4" />
+            <QrCode className="w-4 h-4 text-rose-deep" />
             <span>Download QR Code</span>
-          </button>
+          </motion.button>
         </motion.div>
       </motion.div>
     </motion.section>

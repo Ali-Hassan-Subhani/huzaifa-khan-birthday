@@ -7,33 +7,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        noir: {
-          DEFAULT: '#09070B',
-          soft: '#120D14',
-          card: '#18101A',
+        ivory: {
+          DEFAULT: '#FFFDF8',
+          soft: '#FBF6EE',
+          cream: '#F5EBDC',
         },
-        burgundy: {
-          deep: '#350814',
-          DEFAULT: '#4A0E1C',
-          rich: '#611325',
+        blush: {
+          pale: '#FDF1F3',
+          DEFAULT: '#F7D7DF',
+          warm: '#EBB9C6',
         },
-        wine: {
-          DEFAULT: '#7A1C32',
-          light: '#96233E',
-        },
-        plum: {
-          DEFAULT: '#23102E',
-          light: '#351845',
+        rose: {
+          soft: '#D99BA7',
+          DEFAULT: '#B76E79',
+          deep: '#964E5B',
         },
         champagne: {
-          DEFAULT: '#D4AF37',
-          light: '#E8C97B',
-          pale: '#F3E5AB',
-          dark: '#A88424',
+          pale: '#F6E7C1',
+          light: '#E3C376',
+          DEFAULT: '#C89D3C',
+          dark: '#9E7620',
         },
-        ivory: {
-          DEFAULT: '#F5EFE6',
-          muted: '#CBBFB2',
+        espresso: {
+          DEFAULT: '#3B262B',
+          muted: '#6A4D54',
+          soft: '#8D6E76',
         },
       },
       fontFamily: {
@@ -41,9 +39,9 @@ export default {
         sans: ['"Poppins"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        'gold-glow': '0 0 30px rgba(212, 175, 55, 0.28)',
-        'wine-glow': '0 0 40px rgba(122, 28, 50, 0.45)',
-        'luxury-card': '0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 35px rgba(74, 14, 28, 0.35)',
+        'gold-glow': '0 10px 35px rgba(200, 157, 60, 0.22)',
+        'rose-glow': '0 14px 40px rgba(183, 110, 121, 0.26)',
+        'luxury-card': '0 24px 60px -18px rgba(110, 68, 78, 0.22), 0 4px 20px rgba(200, 157, 60, 0.12)',
       },
     },
   },
