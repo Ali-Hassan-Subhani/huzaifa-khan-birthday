@@ -1,3 +1,4 @@
+
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import AmbientBackdrop from './components/AmbientBackdrop';
@@ -11,7 +12,7 @@ import Scene5Slideshow from './components/Scene5Slideshow';
 import Scene6Final from './components/Scene6Final';
 import { COUPLE_PHOTOS } from './data/couplePhotos';
 
-const BIRTHDAY_AUDIO_SRC = '/audio/birthday-song.mp3';
+const BIRTHDAY_AUDIO_SRC = '/audio/audio.mp3';
 
 export default function App() {
   const [currentScene, setCurrentScene] = useState(1);
@@ -23,7 +24,6 @@ export default function App() {
 
   const audioRef = useRef(null);
 
-  // Preload all 7 couple slideshow images immediately so Scene 5 renders with zero loading lag
   useEffect(() => {
     COUPLE_PHOTOS.forEach((photo) => {
       const img = new Image();
@@ -31,77 +31,111 @@ export default function App() {
     });
   }, []);
 
-  // Keep React state synchronized with underlying HTML5 audio element
+  // Keep React state synchronized with actual audio
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return undefined;
+    if (!audio) return;
 
     const syncState = () => {
       setIsMusicPlaying(!audio.paused && !audio.ended);
       setIsMuted(audio.muted);
     };
 
+    const handleError = () => {
+      console.error('AUDIO LOAD ERROR:', {
+        source: audio.currentSrc,
+        errorCode: audio.error?.code,
+        errorMessage: audio.error?.message,
+      });
+    };
+
+    const handleCanPlay = () => {
+      console.log('Birthday MP3 is ready to play.');
+    };
+
     audio.addEventListener('play', syncState);
     audio.addEventListener('pause', syncState);
+    audio.addEventListener('ended', syncState);
     audio.addEventListener('volumechange', syncState);
+    audio.addEventListener('error', handleError);
+    audio.addEventListener('canplay', handleCanPlay);
 
     return () => {
       audio.removeEventListener('play', syncState);
       audio.removeEventListener('pause', syncState);
+      audio.removeEventListener('ended', syncState);
       audio.removeEventListener('volumechange', syncState);
+      audio.removeEventListener('error', handleError);
+      audio.removeEventListener('canplay', handleCanPlay);
     };
   }, []);
 
-  // Start supplied birthday song synchronously inside user gesture for mobile autoplay compliance
-  const startSuppliedAudio = useCallback(() => {
+  // Start background music
+  const startSuppliedAudio = useCallback(async () => {
     const audio = audioRef.current;
-    if (!audio) return;
 
-    audio.volume = 0.85;
-    audio.muted = false;
-    setIsMuted(false);
+    console.log('Open Surprise clicked');
+    console.log('Audio element:', audio);
 
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise
-        .then(() => {
-          setIsMusicPlaying(true);
-        })
-        .catch(() => {
-          // Mobile browser blocked playback; Play button remains ready for manual tap
-          setIsMusicPlaying(false);
-        });
-    } else {
-      setIsMusicPlaying(!audio.paused);
+    if (!audio) {
+      console.error('Audio element not found!');
+      return;
+    }
+
+    try {
+      audio.volume = 1;
+      audio.muted = false;
+
+      console.log('Audio source:', audio.currentSrc);
+      console.log('Audio ready state:', audio.readyState);
+
+      await audio.play();
+
+      setIsMuted(false);
+      setIsMusicPlaying(true);
+
+      console.log('AUDIO PLAYING SUCCESSFULLY');
+    } catch (error) {
+      setIsMusicPlaying(false);
+      console.error('AUDIO PLAYBACK FAILED:', error.name, error.message);
     }
   }, []);
 
+  // Open surprise and start music
   const handleOpenSurprise = useCallback(() => {
-    startSuppliedAudio();
+    console.log('SURPRISE BUTTON HANDLER CALLED');
+
     setIsPaused(false);
     setCurrentScene(2);
+
+    startSuppliedAudio();
   }, [startSuppliedAudio]);
 
-  const handleToggleMusicPlay = useCallback(() => {
+  // Play / Pause music
+  const handleToggleMusicPlay = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio) return;
 
     if (audio.paused) {
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(() => setIsMusicPlaying(true))
-          .catch(() => setIsMusicPlaying(false));
-      } else {
-        setIsMusicPlaying(!audio.paused);
+      try {
+        audio.muted = false;
+        await audio.play();
+        setIsMuted(false);
+        setIsMusicPlaying(true);
+        console.log('Music started from floating control.');
+      } catch (error) {
+        setIsMusicPlaying(false);
+        console.error('MUSIC BUTTON ERROR:', error.name, error.message);
       }
     } else {
       audio.pause();
       setIsMusicPlaying(false);
+      console.log('Music paused.');
     }
   }, []);
 
-  const handleToggleMute = useCallback(() => {
+  // Mute / Unmute
+  const handleToggleMute = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -109,14 +143,16 @@ export default function App() {
     audio.muted = nextMuted;
     setIsMuted(nextMuted);
 
-    // If unmuting while paused, also resume playback smoothly inside user gesture
-    if (!nextMuted && audio.paused && currentScene >= 2) {
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {});
+    if (!nextMuted && audio.paused) {
+      try {
+        await audio.play();
+        setIsMusicPlaying(true);
+      } catch (error) {
+        setIsMusicPlaying(false);
+        console.error('UNMUTE ERROR:', error.name, error.message);
       }
     }
-  }, [currentScene]);
+  }, []);
 
   const handleTogglePause = useCallback(() => {
     setIsPaused((prev) => !prev);
@@ -138,7 +174,6 @@ export default function App() {
         isPaused ? 'paused-animations' : ''
       }`}
     >
-      {/* Supplied Birthday Song Audio Player (Persists Across All Scenes) */}
       <audio
         ref={audioRef}
         src={BIRTHDAY_AUDIO_SRC}
@@ -147,13 +182,11 @@ export default function App() {
         playsInline
       />
 
-      {/* Persistent Light Romantic Backdrop (Petals, Fairy Lights, Sparkles, Hearts) */}
       <AmbientBackdrop
         showHearts={currentScene === 1 || currentScene === 6}
         intenseGold={currentScene === 2 || currentScene === 6}
       />
 
-      {/* Minimal Top-Right Controls: Music Play/Pause, Mute/Unmute, Slideshow Pause/Resume, Replay, QR Code */}
       <FloatingControls
         currentScene={currentScene}
         isMusicPlaying={isMusicPlaying}
@@ -166,7 +199,6 @@ export default function App() {
         onOpenQr={() => setIsQrOpen(true)}
       />
 
-      {/* Subtle Paused Pill Indicator */}
       <AnimatePresence>
         {isPaused && currentScene >= 2 && currentScene <= 5 && (
           <motion.div
@@ -180,7 +212,6 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Cinematic Scene Orchestrator */}
       <AnimatePresence mode="wait">
         {currentScene === 1 && (
           <Scene1Welcome
@@ -230,8 +261,10 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Downloadable QR Code Modal */}
-      <QrCodeModal isOpen={isQrOpen} onClose={() => setIsQrOpen(false)} />
+      <QrCodeModal
+        isOpen={isQrOpen}
+        onClose={() => setIsQrOpen(false)}
+      />
     </main>
   );
 }
